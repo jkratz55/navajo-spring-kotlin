@@ -1,0 +1,90 @@
+spring:
+
+  application:
+    name: navajo
+    version: v0.1.0
+
+  datasource:
+    username: ${DB_USERNAME:navajo}
+    password: ${DB_PASSWORD:limited}
+    url: ${DB_JDBC_URL:jdbc:postgresql://localhost:5432/navajo?currentSchema=public}
+    hikari:
+      connection-timeout: 5000
+      validation-timeout: 3000
+      leak-detection-threshold: 10000
+
+  threads:
+    virtual:
+      enabled: true
+
+  aop:
+    auto: true
+    proxy-target-class: true
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  error:
+    include-message: always
+    include-stacktrace: never
+    include-binding-errors: always
+    include-exception: false
+
+logging:
+  structured:
+    format:
+      console: ecs
+    ecs:
+      service:
+        name: navajo
+        version: v1
+
+management:
+  observations:
+    annotations:
+      enabled: true
+
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+    propagation:
+      type: w3c
+  otlp:
+    tracing:
+      endpoint: http://localhost:4318/v1/traces
+      compression: none  # optional
+      headers: {}        # optional
+      transport: http
+      export:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info
+
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: postgresql
+
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+
+# Application-specific configuration not part of Spring's ecosystem/configuration
+application:
+
+  encryption:
+    key: ${AES_ENCRYPTION_KEY}
+
+  secret:
+    expiration: 1h

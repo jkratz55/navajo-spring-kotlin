@@ -1,0 +1,31 @@
+global:
+
+  fullNameOverride: ""
+
+  labels: { }
+
+  annotations: { }
+
+replicas: 1
+
+# Configures
+postgres:
+
+  # Configures Navajo to use an external Postgres database. If disabled, this chart will deploy
+  # a barebone
+  external:
+    enabled: false
+    jdbcUrl: ~
+
+  #################################################################################################
+  # The following properties are used to deploy a barebones PostgreSQL database if
+  # `postgres.external.enabled` is false. For production, it is highly recommended to use an external
+  # highly available Postgres. If external postgres is disabled, a single instance Postgres will be
+  # deployed alongside navajo application.
+  #################################################################################################
+
+  resources: {}
+
+  tolerations: []
+
+  affinity: {}
